@@ -124,7 +124,7 @@
 | **[CryoTray](https://github.com/ZerroDevs/CryoTray)** | Hardware Thermals &amp; Cooling Profiles | `.NET 10 WPF` &middot; Win32 Sensors &middot; Dual 32&times;32 Tray | `Apache-2.0` | [`v0.0.113`](https://github.com/ZerroDevs/CryoTray/releases/latest) |
 | **[CryoUtils](https://github.com/ZerroDevs/CryoUtils)** | Screen Capture, OCR, Replay &amp; File Tools | `.NET 10 WPF` &middot; Standard User &middot; `3.4 MB` Lite | `Apache-2.0` | [`v0.0.103`](https://github.com/ZerroDevs/CryoUtils/releases/latest) |
 | **[AgentsHub-Desktop](https://github.com/ZerroDevs/AgentsHub-Desktop)** | Multi-Agent AI Workspace Control Plane | `C# WPF` + `TypeScript` Bun Sidecar + `ConPTY` + `MCP` | Source | Active Dev |
-| **[CryoNet](https://github.com/ZerroDevs/CryoNet)** | Firewall, QoS Shaper, DNS &amp; Game Ping | `.NET 10 WPF` + `NetQoS` + `WinDivert` + `WFP` | `Apache-2.0` | Active Dev |
+| **[CryoNet](https://github.com/ZerroDevs/CryoNet)** | Firewall, QoS Shaper, DNS &amp; Game Ping | `.NET 10 WPF` + `NetQoS` + `WinDivert` + `WFP` | `Apache-2.0` | [`v0.0.101`](https://github.com/ZerroDevs/CryoNet/releases/latest) |
 | **[CryoTweaks](https://github.com/ZerroDevs/CryoTweaks)** | OS Optimization &amp; Deep Uninstaller | `.NET 10 WPF` &middot; Diff-Snapshots &amp; Rollback | `Apache-2.0` | [`v0.0.100`](https://github.com/ZerroDevs/CryoTweaks/releases/latest) |
 | **[CryoFile](https://github.com/ZerroDevs/CryoFile)** | Virtual Memory &amp; NVMe/SSD Health | `.NET` Native Storage &amp; Pagefile Console | `MIT` | [`v1.2.0`](https://github.com/ZerroDevs/CryoFile/releases/latest) |
 
