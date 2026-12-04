@@ -1,8 +1,8 @@
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZerroDevs/.github/79395ba/assets/org-hero.svg"/>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ZerroDevs/.github/79395ba/assets/org-hero-light.svg"/>
-    <img src="https://raw.githubusercontent.com/ZerroDevs/.github/79395ba/assets/org-hero.svg" alt="ZerroDevs — Offline-First Windows Systems &amp; AI Tooling" width="100%"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZerroDevs/.github/main/assets/org-hero.svg"/>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ZerroDevs/.github/main/assets/org-hero-light.svg"/>
+    <img src="https://raw.githubusercontent.com/ZerroDevs/.github/main/assets/org-hero.svg" alt="ZerroDevs — Offline-First Windows Systems &amp; AI Tooling" width="100%"/>
   </picture>
 </div>
 
@@ -21,9 +21,9 @@
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZerroDevs/.github/79395ba/assets/suite-ecosystem.svg"/>
-    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ZerroDevs/.github/79395ba/assets/suite-ecosystem-light.svg"/>
-    <img src="https://raw.githubusercontent.com/ZerroDevs/.github/79395ba/assets/suite-ecosystem.svg" alt="ZerroDevs 6-Suite Native Ecosystem Topology" width="100%"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ZerroDevs/.github/main/assets/suite-ecosystem.svg"/>
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ZerroDevs/.github/main/assets/suite-ecosystem-light.svg"/>
+    <img src="https://raw.githubusercontent.com/ZerroDevs/.github/main/assets/suite-ecosystem.svg" alt="ZerroDevs 6-Suite Native Ecosystem Topology" width="100%"/>
   </picture>
 </div>
 
