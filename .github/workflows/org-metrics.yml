@@ -1,0 +1,44 @@
+name: Sync ZerroDevs Org Telemetry
+
+on:
+  schedule:
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-org-metrics:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate org telemetry SVGs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/update_org_metrics.py
+
+      - name: Commit updated telemetry if changed
+        run: |
+          if git diff --quiet assets/; then
+            echo "No telemetry changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/org-telemetry.svg assets/org-telemetry-light.svg
+          git commit -m "chore: sync live ZerroDevs telemetry SVGs"
+          NEW_SHA=$(git rev-parse --short HEAD)
+          python -c "import re, pathlib; p = pathlib.Path('profile/README.md'); s = p.read_text(encoding='utf-8'); s = re.sub(r'/ZerroDevs/\.github/[0-9a-f]{7,40}/assets/org-telemetry', f'/ZerroDevs/.github/${NEW_SHA}/assets/org-telemetry', s); p.write_text(s, encoding='utf-8', newline='\n')"
+          if ! git diff --quiet profile/README.md; then
+            git add profile/README.md
+            git commit -m "chore: bump org-telemetry asset rev"
+          fi
+          git push
