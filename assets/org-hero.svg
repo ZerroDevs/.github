@@ -16,8 +16,8 @@
 <text x="0" y="74" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6E7B8F">TELEMETRY</text><circle cx="168" cy="70" r="3" fill="#34D399"/><text x="270" y="74" text-anchor="end" font-weight="600" fill="#34D399">Offline-first (0)</text>
 <text x="0" y="104" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6E7B8F">MAINTAINER</text><text x="270" y="104" text-anchor="end" font-weight="600" fill="#38BDF8">@ZeroNuxi</text>
 </g>
-<!-- tiny 8-bit sprite cat typing, 64px wide, bottom-right -->
-<g transform="translate(978,148)" shape-rendering="crispEdges">
+<!-- tiny 8-bit sprite cat typing, in middle gap, clear of text -->
+<g transform="translate(676,148)" shape-rendering="crispEdges">
 <rect x="0" y="18" width="64" height="20" fill="#1A2230" stroke="#39465A"/>
 <rect x="5" y="23" width="8" height="6" fill="#2E3947"/><rect x="15" y="23" width="8" height="6" fill="#38BDF8"><animate attributeName="opacity" values="1;.2;1" dur=".8s" repeatCount="indefinite"/></rect><rect x="25" y="23" width="8" height="6" fill="#2E3947"/><rect x="35" y="23" width="8" height="6" fill="#2E3947"/><rect x="45" y="23" width="8" height="6" fill="#2E3947"/>
 <rect x="14" y="0" width="36" height="18" fill="#E8E4D8"/>
