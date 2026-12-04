@@ -1,66 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 210" width="1120" height="210" role="img" aria-label="ZerroDevs — Native Windows Systems and AI Tooling">
-  <defs>
-    <linearGradient id="heroLineDark" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.75"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="bgWashDark" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#111824"/>
-      <stop offset="100%" stop-color="#0B0F14"/>
-    </linearGradient>
-    <clipPath id="heroClipDark"><rect x="1" y="1" width="1118" height="208" rx="10"/></clipPath>
-  </defs>
-
-  <g clip-path="url(#heroClipDark)">
-    <rect width="1120" height="210" fill="url(#bgWashDark)"/>
-    <!-- Subtle architectural corner grid -->
-    <g stroke="#1B2330" stroke-width="1" opacity="0.55">
-      <line x1="0" y1="52" x2="1120" y2="52"/>
-      <line x1="0" y1="158" x2="1120" y2="158"/>
-      <line x1="780" y1="0" x2="780" y2="210"/>
-    </g>
-    <!-- Precision gliding hairline pulse along bottom guide -->
-    <rect x="-240" y="157.5" width="240" height="1.5" fill="url(#heroLineDark)">
-      <animate attributeName="x" from="-240" to="1120" dur="6.5s" repeatCount="indefinite"/>
-    </rect>
-  </g>
-  <rect x="0.5" y="0.5" width="1119" height="209" rx="10" fill="none" stroke="#222A35"/>
-
-  <!-- Geometric Monogram with restrained perimeter trace -->
-  <g transform="translate(36, 56)">
-    <rect x="0" y="0" width="58" height="58" rx="11" fill="#11161D" stroke="#283342"/>
-    <rect x="0" y="0" width="58" height="58" rx="11" fill="none" stroke="#38BDF8" stroke-width="1.25" stroke-dasharray="36 196" stroke-linecap="round">
-      <animate attributeName="stroke-dashoffset" from="0" to="-232" dur="9s" repeatCount="indefinite"/>
-    </rect>
-    <text x="29" y="36" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" font-weight="700" fill="#F0F4F8" letter-spacing="1">ZD</text>
-  </g>
-
-  <!-- Editorial Wordmark & Subtitle -->
-  <g transform="translate(116, 56)">
-    <rect x="0" y="6" width="3" height="28" rx="1.5" fill="#38BDF8"/>
-    <text x="14" y="29" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="31" font-weight="700" fill="#F0F4F8" letter-spacing="-0.6">ZerroDevs</text>
-    <text x="14" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" fill="#8A96A8">Native Windows system utilities &amp; multi-agent AI workspaces.</text>
-  </g>
-
-  <!-- Suite Index Footer -->
-  <text x="36" y="188" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#7D899B" letter-spacing="0.2">CryoTray  ·  CryoUtils  ·  AgentsHub-Desktop  ·  CryoNet  ·  CryoTweaks  ·  CryoFile</text>
-
-  <!-- Right Spec Ledger -->
-  <g transform="translate(808, 44)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5">
-    <text x="0" y="16" fill="#6E7B8F" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">SUITES</text>
-    <text x="276" y="16" text-anchor="end" font-weight="600" fill="#E6EDF3">6 Native Windows Apps</text>
-
-    <text x="0" y="48" fill="#6E7B8F" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">RUNTIME</text>
-    <text x="276" y="48" text-anchor="end" font-weight="600" fill="#E6EDF3">.NET 10 WPF · Win32 · TS</text>
-
-    <text x="0" y="80" fill="#6E7B8F" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">TELEMETRY</text>
-    <circle cx="172" cy="76" r="3" fill="#34D399">
-      <animate attributeName="opacity" values="1;0.35;1" dur="2.6s" repeatCount="indefinite"/>
-    </circle>
-    <text x="276" y="80" text-anchor="end" font-weight="600" fill="#34D399">Offline-first (0)</text>
-
-    <text x="0" y="112" fill="#6E7B8F" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="600">MAINTAINER</text>
-    <text x="276" y="112" text-anchor="end" font-weight="600" fill="#38BDF8">@ZeroNuxi</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 210" width="1120" height="210" role="img" aria-label="ZerroDevs hero">
+<rect x="0.5" y="0.5" width="1119" height="209" rx="10" fill="#0B0F14" stroke="#222A35"/>
+<g transform="translate(36,54)">
+<rect width="52" height="52" rx="10" fill="#11161D" stroke="#2A3542"/>
+<text x="26" y="34" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="18" font-weight="800" fill="#F0F4F8">ZD</text>
+</g>
+<g transform="translate(106,54)">
+<text x="0" y="26" font-family="-apple-system, Segoe UI, Helvetica, Arial" font-size="32" font-weight="800" letter-spacing="-0.8" fill="#F0F4F8">ZerroDevs</text>
+<text x="0" y="52" font-family="-apple-system, Segoe UI, Helvetica, Arial" font-size="14" fill="#8A96A8">Native Windows system utilities and multi-agent AI workspaces.</text>
+</g>
+<text x="36" y="184" font-family="ui-monospace, Consolas, monospace" font-size="11" fill="#6E7B8F">CryoTray · CryoUtils · AgentsHub-Desktop · CryoNet · CryoTweaks · CryoFile</text>
+<line x1="760" y1="30" x2="760" y2="180" stroke="#1C2530"/>
+<g transform="translate(786,42)" font-family="-apple-system, Segoe UI, Helvetica" font-size="12.5">
+<text x="0" y="14" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6E7B8F">SUITES</text><text x="270" y="14" text-anchor="end" font-weight="600" fill="#E6EDF3">6 Native Windows Apps</text>
+<text x="0" y="44" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6E7B8F">RUNTIME</text><text x="270" y="44" text-anchor="end" font-weight="600" fill="#E6EDF3">.NET 10 WPF · Win32 · TS</text>
+<text x="0" y="74" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6E7B8F">TELEMETRY</text><circle cx="168" cy="70" r="3" fill="#34D399"/><text x="270" y="74" text-anchor="end" font-weight="600" fill="#34D399">Offline-first (0)</text>
+<text x="0" y="104" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#6E7B8F">MAINTAINER</text><text x="270" y="104" text-anchor="end" font-weight="600" fill="#38BDF8">@ZeroNuxi</text>
+</g>
+<!-- tiny 8-bit sprite cat typing, 64px wide, bottom-right -->
+<g transform="translate(978,148)" shape-rendering="crispEdges">
+<rect x="0" y="18" width="64" height="20" fill="#1A2230" stroke="#39465A"/>
+<rect x="5" y="23" width="8" height="6" fill="#2E3947"/><rect x="15" y="23" width="8" height="6" fill="#38BDF8"><animate attributeName="opacity" values="1;.2;1" dur=".8s" repeatCount="indefinite"/></rect><rect x="25" y="23" width="8" height="6" fill="#2E3947"/><rect x="35" y="23" width="8" height="6" fill="#2E3947"/><rect x="45" y="23" width="8" height="6" fill="#2E3947"/>
+<rect x="14" y="0" width="36" height="18" fill="#E8E4D8"/>
+<rect x="14" y="0" width="36" height="3" fill="#0C1016" opacity="0.15"/>
+<rect x="10" y="-6" width="10" height="8" fill="#E8E4D8"/><rect x="38" y="-6" width="10" height="8" fill="#E8E4D8"/>
+<rect x="20" y="6" width="4" height="4" fill="#0C1016"/><rect x="34" y="6" width="4" height="4" fill="#0C1016"/>
+<rect x="18" y="16" width="6" height="5" fill="#E8E4D8" stroke="#0C1016"><animate attributeName="y" values="16;13;16" dur=".8s" repeatCount="indefinite"/></rect>
+<rect x="34" y="16" width="6" height="5" fill="#E8E4D8" stroke="#0C1016"><animate attributeName="y" values="16;13;16" dur=".8s" begin=".4s" repeatCount="indefinite"/></rect>
+<rect x="50" y="6" width="10" height="4" fill="#E8E4D8"><animate attributeName="x" values="50;52;50" dur="1.4s" repeatCount="indefinite"/></rect>
+</g>
 </svg>
