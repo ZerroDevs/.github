@@ -5,8 +5,8 @@
       <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.38"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="oClip1L"><rect x="24" y="65" width="320" height="8" rx="4"/></clipPath>
-    <clipPath id="oClip2L"><rect x="24" y="106" width="44" height="8" rx="4"/></clipPath>
+    <clipPath id="oClip1L"><rect x="24" y="65" width="310" height="8" rx="4"/></clipPath>
+    <clipPath id="oClip2L"><rect x="24" y="106" width="42" height="8" rx="4"/></clipPath>
     <clipPath id="oClip3L"><rect x="24" y="147" width="311" height="8" rx="4"/></clipPath>
   </defs>
 
@@ -20,7 +20,7 @@
   <text x="24" y="57" fill="#0F172A" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11.5" font-weight="600">1. CryoTray Releases (v0.0.113)</text>
   <text x="415" y="57" fill="#0284C7" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">253 DLs</text>
   <rect x="24" y="65" width="391" height="8" rx="4" fill="#E2E8F0"/>
-  <rect x="24" y="65" width="320" height="8" rx="4" fill="#0284C7"/>
+  <rect x="24" y="65" width="310" height="8" rx="4" fill="#0284C7"/>
   <g clip-path="url(#oClip1L)">
     <rect x="-70" y="65" width="70" height="8" fill="url(#orgShimL)">
       <animate attributeName="x" from="-70" to="420" dur="3.1s" repeatCount="indefinite"/>
@@ -31,7 +31,7 @@
   <text x="24" y="98" fill="#0F172A" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11.5" font-weight="600">2. CryoUtils Suite (3.4 MB Lite)</text>
   <text x="415" y="98" fill="#059669" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">35 DLs</text>
   <rect x="24" y="106" width="391" height="8" rx="4" fill="#E2E8F0"/>
-  <rect x="24" y="106" width="44" height="8" rx="4" fill="#059669"/>
+  <rect x="24" y="106" width="42" height="8" rx="4" fill="#059669"/>
   <g clip-path="url(#oClip2L)">
     <rect x="-70" y="106" width="70" height="8" fill="url(#orgShimL)">
       <animate attributeName="x" from="-70" to="420" dur="3.6s" repeatCount="indefinite"/>
@@ -50,7 +50,7 @@
   </g>
 
   <text x="24" y="182" fill="#475569" font-family="ui-monospace, Consolas, monospace" font-size="10.5">
-    + CryoFile &amp; CryoTweaks (16 DLs) &#183; CryoNet Active Dev
+    + CryoFile &amp; CryoTweaks (26 DLs) &#183; CryoNet Active Dev
   </text>
   <text x="24" y="201" fill="#475569" font-family="ui-monospace, Consolas, monospace" font-size="9.5">
     AUTO-SYNC &#183; 2026-12-04 UTC &#183; GITHUB.COM/ZERRODEVS
@@ -80,7 +80,7 @@
     <circle cx="108" cy="14" r="3" fill="#16A34A">
       <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
     </circle>
-    <text x="12" y="39" fill="#16A34A" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="700">304+</text>
+    <text x="12" y="39" fill="#16A34A" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="700">314+</text>
   </g>
 
   <g transform="translate(472, 102)">
