@@ -1,45 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 250" width="1120" height="250" role="img" aria-label="ZerroDevs 6-Suite Native Ecosystem">
-  <rect x="0.5" y="0.5" width="1119" height="249" rx="10" fill="#0D1117" stroke="#21262D"/>
-  <text x="28" y="34" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#8B949E">WINDOWS SUITE OVERVIEW</text>
-  <text x="1092" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#6E7681">.NET 10 WPF · Win32 · ConPTY</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 278" width="1120" height="278" role="img" aria-label="ZerroDevs 6-Suite Native Ecosystem">
+  <defs>
+    <linearGradient id="busGlowDark" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="busClipDark"><rect x="198" y="143" width="724" height="4"/></clipPath>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="1119" height="277" rx="10" fill="#0B0F14" stroke="#222A35"/>
+  <text x="28" y="32" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#8A96A8" letter-spacing="0.8">WINDOWS SUITE ARCHITECTURE</text>
+  <text x="1092" y="32" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#5C6777">6 APPS · .NET 10 WPF · WIN32 · CONPTY</text>
+
+  <!-- Central Shared Bus connecting Row 1 & Row 2 -->
+  <g stroke="#222A35" stroke-width="1">
+    <line x1="198" y1="145" x2="922" y2="145"/>
+    <line x1="198" y1="130" x2="198" y2="160"/>
+    <line x1="560" y1="130" x2="560" y2="160"/>
+    <line x1="922" y1="130" x2="922" y2="160"/>
+  </g>
+  <g clip-path="url(#busClipDark)">
+    <rect x="118" y="144" width="110" height="2" fill="url(#busGlowDark)">
+      <animate attributeName="x" from="118" to="922" dur="4.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+  <circle cx="198" cy="145" r="2.5" fill="#38BDF8"/>
+  <circle cx="560" cy="145" r="2.5" fill="#34D399"/>
+  <circle cx="922" cy="145" r="2.5" fill="#A78BFA"/>
 
   <!-- Row 1 -->
-  <g transform="translate(28, 52)">
-    <rect width="340" height="82" rx="8" fill="#161B22" stroke="#30363D"/>
-    <text x="16" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F0F6FC">CryoTray</text>
-    <text x="324" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#58A6FF">v0.0.113</text>
-    <text x="16" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8B949E">CPU/GPU thermals &amp; dual 32×32 tray monitor</text>
+  <g transform="translate(28, 48)">
+    <rect width="340" height="82" rx="8" fill="#11161D" stroke="#222A35"/>
+    <rect x="0.5" y="14" width="2.5" height="54" rx="1.25" fill="#38BDF8"/>
+    <text x="18" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F0F4F8">CryoTray</text>
+    <text x="324" y="31" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600" fill="#38BDF8">v0.0.113</text>
+    <text x="18" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8A96A8">CPU/GPU thermals &amp; dual 32×32 tray monitor</text>
   </g>
-  <g transform="translate(390, 52)">
-    <rect width="340" height="82" rx="8" fill="#161B22" stroke="#30363D"/>
-    <text x="16" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F0F6FC">CryoUtils</text>
-    <text x="324" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#3FB950">v0.0.103</text>
-    <text x="16" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8B949E">Screen capture, Windows OCR, replay &amp; file tools</text>
+
+  <g transform="translate(390, 48)">
+    <rect width="340" height="82" rx="8" fill="#11161D" stroke="#222A35"/>
+    <rect x="0.5" y="14" width="2.5" height="54" rx="1.25" fill="#34D399"/>
+    <text x="18" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F0F4F8">CryoUtils</text>
+    <text x="324" y="31" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600" fill="#34D399">v0.0.103</text>
+    <text x="18" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8A96A8">Screen capture, Windows OCR, replay &amp; file tools</text>
   </g>
-  <g transform="translate(752, 52)">
-    <rect width="340" height="82" rx="8" fill="#161B22" stroke="#30363D"/>
-    <text x="16" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F0F6FC">AgentsHub-Desktop</text>
-    <text x="324" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#A371F7">ConPTY · MCP</text>
-    <text x="16" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8B949E">Multi-agent AI workspace &amp; Bun sidecar</text>
+
+  <g transform="translate(752, 48)">
+    <rect width="340" height="82" rx="8" fill="#11161D" stroke="#222A35"/>
+    <rect x="0.5" y="14" width="2.5" height="54" rx="1.25" fill="#A78BFA"/>
+    <text x="18" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F0F4F8">AgentsHub-Desktop</text>
+    <text x="324" y="31" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600" fill="#A78BFA">ConPTY · MCP</text>
+    <text x="18" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8A96A8">Multi-agent AI workspace &amp; Bun sidecar</text>
   </g>
 
   <!-- Row 2 -->
-  <g transform="translate(28, 148)">
-    <rect width="340" height="82" rx="8" fill="#161B22" stroke="#30363D"/>
-    <text x="16" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F0F6FC">CryoNet</text>
-    <text x="324" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#58A6FF">v0.0.101</text>
-    <text x="16" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8B949E">Firewall, WinDivert QoS shaper, DNS &amp; Hotspot</text>
+  <g transform="translate(28, 160)">
+    <rect width="340" height="82" rx="8" fill="#11161D" stroke="#222A35"/>
+    <rect x="0.5" y="14" width="2.5" height="54" rx="1.25" fill="#38BDF8"/>
+    <text x="18" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F0F4F8">CryoNet</text>
+    <text x="324" y="31" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600" fill="#38BDF8">v0.0.101</text>
+    <text x="18" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8A96A8">Firewall, WinDivert QoS shaper, DNS &amp; Hotspot</text>
   </g>
-  <g transform="translate(390, 148)">
-    <rect width="340" height="82" rx="8" fill="#161B22" stroke="#30363D"/>
-    <text x="16" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F0F6FC">CryoTweaks</text>
-    <text x="324" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#D29922">v0.0.100</text>
-    <text x="16" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8B949E">OS optimization, diff-snapshots &amp; uninstaller</text>
+
+  <g transform="translate(390, 160)">
+    <rect width="340" height="82" rx="8" fill="#11161D" stroke="#222A35"/>
+    <rect x="0.5" y="14" width="2.5" height="54" rx="1.25" fill="#F59E0B"/>
+    <text x="18" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F0F4F8">CryoTweaks</text>
+    <text x="324" y="31" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600" fill="#F59E0B">v0.0.100</text>
+    <text x="18" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8A96A8">OS optimization, diff-snapshots &amp; uninstaller</text>
   </g>
-  <g transform="translate(752, 148)">
-    <rect width="340" height="82" rx="8" fill="#161B22" stroke="#30363D"/>
-    <text x="16" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#F0F6FC">CryoFile</text>
-    <text x="324" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#8B949E">v1.2.0 · MIT</text>
-    <text x="16" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" fill="#8B949E">Pagefile tuning &amp; NVMe/SSD health console</text>
+
+  <g transform="translate(752, 160)">
+    <rect width="340" height="82" rx="8" fill="#11161D" stroke="#222A35"/>
+    <rect x="0.5" y="14" width="2.5" height="54" rx="1.25" fill="#94A3B8"/>
+    <text x="18" y="31" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#F0F4F8">CryoFile</text>
+    <text x="324" y="31" text-anchor="end" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="600" fill="#94A3B8">v1.2.0 · MIT</text>
+    <text x="18" y="56" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#8A96A8">Pagefile tuning &amp; NVMe/SSD health console</text>
   </g>
+
+  <!-- Baseline Foundation -->
+  <text x="560" y="264" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#5C6777">SHARED FOUNDATION:  WIN32 NATIVE  ·  ADAPTIVE GC  ·  SHA-256 VERIFIED  ·  EN / AR (RTL)</text>
 </svg>

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate dark and light animated telemetry SVGs for ZerroDevs organization."""
+"""Generate dark and light telemetry SVGs for ZerroDevs organization."""
 
 from __future__ import annotations
 
@@ -16,47 +16,41 @@ ASSETS = ROOT / "assets"
 THEMES = {
     "dark": {
         "filename": "org-telemetry.svg",
-        "bg": "#0D1117",
-        "border": "#21262D",
-        "card_bg": "#141A24",
-        "card_border": "#1E293B",
-        "track": "#161B22",
-        "divider": "#21262D",
-        "title_left": "#58A6FF",
-        "title_right": "#10B981",
-        "text": "#E6EDF3",
-        "muted": "#8B949E",
-        "c1": "#2B88D8",
-        "c2": "#10B981",
-        "c3": "#8B5CF6",
-        "a1": "#4FC3F7",
-        "a2": "#34D399",
-        "a3": "#C084FC",
+        "bg": "#0B0F14",
+        "border": "#222A35",
+        "card_bg": "#11161D",
+        "card_border": "#222A35",
+        "track": "#18202B",
+        "divider": "#222A35",
+        "section": "#8A96A8",
+        "text": "#F0F4F8",
+        "muted": "#7D899B",
+        "subtle": "#5C6777",
+        "accent": "#38BDF8",
+        "bar1": "#38BDF8",
+        "bar2": "#34D399",
+        "bar3": "#A78BFA",
         "amber": "#F59E0B",
-        "green": "#22C55E",
-        "shimmer": "#FFFFFF",
+        "green": "#34D399",
     },
     "light": {
         "filename": "org-telemetry-light.svg",
-        "bg": "#F8FAFC",
-        "border": "#CBD5E1",
-        "card_bg": "#FFFFFF",
-        "card_border": "#E2E8F0",
-        "track": "#E2E8F0",
-        "divider": "#CBD5E1",
-        "title_left": "#0284C7",
-        "title_right": "#059669",
-        "text": "#0F172A",
-        "muted": "#475569",
-        "c1": "#0284C7",
-        "c2": "#059669",
-        "c3": "#7C3AED",
-        "a1": "#0284C7",
-        "a2": "#059669",
-        "a3": "#7C3AED",
+        "bg": "#FFFFFF",
+        "border": "#D8DEE6",
+        "card_bg": "#F6F8FA",
+        "card_border": "#D8DEE6",
+        "track": "#E5EAF0",
+        "divider": "#D8DEE6",
+        "section": "#525E6F",
+        "text": "#111827",
+        "muted": "#525E6F",
+        "subtle": "#7A8699",
+        "accent": "#0284C7",
+        "bar1": "#0284C7",
+        "bar2": "#059669",
+        "bar3": "#7C3AED",
         "amber": "#D97706",
-        "green": "#16A34A",
-        "shimmer": "#FFFFFF",
+        "green": "#059669",
     },
 }
 
@@ -83,15 +77,15 @@ def collect_org_metrics() -> dict[str, object]:
     stars_by_name = {r["name"]: int(r.get("stargazers_count", 0)) for r in repos}
 
     dl_by_name: dict[str, int] = {}
-    cryotray_tag = "v0.0.113"
+    latest_tags: dict[str, str] = {}
     for r in repos:
         name = r["name"]
         dl = 0
         try:
             rels = gh_get(f"repos/ZerroDevs/{name}/releases?per_page=30")
             for idx, rel in enumerate(rels):
-                if idx == 0 and name == "CryoTray" and rel.get("tag_name"):
-                    cryotray_tag = str(rel["tag_name"])
+                if idx == 0 and rel.get("tag_name"):
+                    latest_tags[name] = str(rel["tag_name"])
                 for a in rel.get("assets", []):
                     dl += int(a.get("download_count", 0))
         except Exception:
@@ -101,8 +95,10 @@ def collect_org_metrics() -> dict[str, object]:
     total_dl = sum(dl_by_name.values())
     ct_dl = dl_by_name.get("CryoTray", 0)
     cu_dl = dl_by_name.get("CryoUtils", 0)
+    cn_dl = dl_by_name.get("CryoNet", 0)
     other_dl = max(0, total_dl - ct_dl - cu_dl)
     max_dl = max(total_dl, 1)
+    bar_max = 486
 
     return {
         "repo_count": repo_count,
@@ -110,125 +106,118 @@ def collect_org_metrics() -> dict[str, object]:
         "total_downloads": total_dl,
         "cryotray_dl": ct_dl,
         "cryoutils_dl": cu_dl,
+        "cryonet_dl": cn_dl,
         "other_dl": other_dl,
-        "w_ct": max(24, int(385 * (ct_dl / max_dl))),
-        "w_cu": max(24, int(385 * max(cu_dl, 15) / max_dl)),
-        "w_ah": max(24, int(385 * min(1.0, stars_by_name.get("AgentsHub-Desktop", 10) / max(total_stars, 1) * 1.7))),
+        "w_ct": max(28, int(bar_max * (ct_dl / max_dl))),
+        "w_cu": max(28, int(bar_max * max(cu_dl, 15) / max_dl)),
+        "w_ah": max(28, int(bar_max * min(1.0, stars_by_name.get("AgentsHub-Desktop", 10) / max(total_stars, 1) * 1.7))),
         "agentshub_stars": stars_by_name.get("AgentsHub-Desktop", 10),
-        "cryotray_tag": cryotray_tag,
+        "cryotray_tag": latest_tags.get("CryoTray", "v0.0.113"),
+        "cryonet_tag": latest_tags.get("CryoNet", "v0.0.101"),
         "updated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
     }
 
 
 def render_svg(theme_name: str, t: dict[str, str], m: dict[str, object]) -> str:
     sfx = theme_name[0].upper()
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 218" width="880" height="218" role="img" aria-label="ZerroDevs Live Org Telemetry &amp; Adoption ({theme_name})">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 236" width="1120" height="236" role="img" aria-label="ZerroDevs Organization Metrics ({theme_name})">
   <defs>
-    <linearGradient id="orgShim{sfx}" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t['shimmer']}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{t['shimmer']}" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="{t['shimmer']}" stop-opacity="0"/>
+    <linearGradient id="divPulse{sfx}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{t['accent']}" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0"/>
     </linearGradient>
-    <clipPath id="oClip1{sfx}"><rect x="24" y="65" width="{m['w_ct']}" height="8" rx="4"/></clipPath>
-    <clipPath id="oClip2{sfx}"><rect x="24" y="106" width="{m['w_cu']}" height="8" rx="4"/></clipPath>
-    <clipPath id="oClip3{sfx}"><rect x="24" y="147" width="{m['w_ah']}" height="8" rx="4"/></clipPath>
+    <clipPath id="divClip{sfx}"><rect x="559" y="24" width="2" height="188"/></clipPath>
   </defs>
 
-  <rect x="1" y="1" width="878" height="216" rx="10" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="1119" height="235" rx="10" fill="{t['bg']}" stroke="{t['border']}"/>
 
-  <text x="24" y="30" fill="{t['title_left']}" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="13.5" font-weight="700">
-    Suite Adoption &amp; Community Reach
-  </text>
+  <!-- Left Column: Suite Distribution -->
+  <text x="28" y="34" fill="{t['section']}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.8">SUITE DISTRIBUTION &amp; RELEASES</text>
 
-  <!-- Bar 1: CryoTray Downloads -->
-  <text x="24" y="57" fill="{t['text']}" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11.5" font-weight="600">1. CryoTray Releases ({m['cryotray_tag']})</text>
-  <text x="415" y="57" fill="{t['a1']}" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">{m['cryotray_dl']} DLs</text>
-  <rect x="24" y="65" width="391" height="8" rx="4" fill="{t['track']}"/>
-  <rect x="24" y="65" width="{m['w_ct']}" height="8" rx="4" fill="{t['c1']}"/>
-  <g clip-path="url(#oClip1{sfx})">
-    <rect x="-70" y="65" width="70" height="8" fill="url(#orgShim{sfx})">
-      <animate attributeName="x" from="-70" to="420" dur="3.1s" repeatCount="indefinite"/>
+  <!-- Bar 1: CryoTray -->
+  <text x="28" y="66" fill="{t['text']}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">CryoTray ({m['cryotray_tag']})</text>
+  <text x="514" y="66" fill="{t['bar1']}" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" text-anchor="end">{m['cryotray_dl']} DLs</text>
+  <rect x="28" y="75" width="486" height="6" rx="3" fill="{t['track']}"/>
+  <rect x="28" y="75" width="{m['w_ct']}" height="6" rx="3" fill="{t['bar1']}">
+    <animate attributeName="width" from="0" to="{m['w_ct']}" dur="1.0s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+  </rect>
+
+  <!-- Bar 2: CryoUtils -->
+  <text x="28" y="110" fill="{t['text']}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">CryoUtils (3.4 MB Lite)</text>
+  <text x="514" y="110" fill="{t['bar2']}" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" text-anchor="end">{m['cryoutils_dl']} DLs</text>
+  <rect x="28" y="119" width="486" height="6" rx="3" fill="{t['track']}"/>
+  <rect x="28" y="119" width="{m['w_cu']}" height="6" rx="3" fill="{t['bar2']}">
+    <animate attributeName="width" from="0" to="{m['w_cu']}" dur="1.15s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+  </rect>
+
+  <!-- Bar 3: AgentsHub-Desktop -->
+  <text x="28" y="154" fill="{t['text']}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">AgentsHub-Desktop</text>
+  <text x="514" y="154" fill="{t['bar3']}" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" text-anchor="end">{m['agentshub_stars']} Stars</text>
+  <rect x="28" y="163" width="486" height="6" rx="3" fill="{t['track']}"/>
+  <rect x="28" y="163" width="{m['w_ah']}" height="6" rx="3" fill="{t['bar3']}">
+    <animate attributeName="width" from="0" to="{m['w_ah']}" dur="1.3s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+  </rect>
+
+  <text x="28" y="196" fill="{t['muted']}" font-family="ui-monospace, Consolas, monospace" font-size="11">CryoNet {m['cryonet_tag']}  ·  CryoFile &amp; CryoTweaks ({m['other_dl']} DLs)</text>
+  <text x="28" y="216" fill="{t['subtle']}" font-family="ui-monospace, Consolas, monospace" font-size="10">AUTO-SYNC · {m['updated_utc']} UTC · GITHUB.COM/ZERRODEVS</text>
+
+  <!-- Center Hairline Divider with subtle pulse -->
+  <line x1="560" y1="24" x2="560" y2="212" stroke="{t['divider']}" stroke-width="1"/>
+  <g clip-path="url(#divClip{sfx})">
+    <rect x="559.25" y="-40" width="1.5" height="64" fill="url(#divPulse{sfx})">
+      <animate attributeName="y" from="-40" to="220" dur="5.5s" repeatCount="indefinite"/>
     </rect>
   </g>
 
-  <!-- Bar 2: CryoUtils Downloads -->
-  <text x="24" y="98" fill="{t['text']}" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11.5" font-weight="600">2. CryoUtils Suite (3.4 MB Lite)</text>
-  <text x="415" y="98" fill="{t['a2']}" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">{m['cryoutils_dl']} DLs</text>
-  <rect x="24" y="106" width="391" height="8" rx="4" fill="{t['track']}"/>
-  <rect x="24" y="106" width="{m['w_cu']}" height="8" rx="4" fill="{t['c2']}"/>
-  <g clip-path="url(#oClip2{sfx})">
-    <rect x="-70" y="106" width="70" height="8" fill="url(#orgShim{sfx})">
-      <animate attributeName="x" from="-70" to="420" dur="3.6s" repeatCount="indefinite"/>
-    </rect>
+  <!-- Right Column: Organization Snapshot -->
+  <text x="588" y="34" fill="{t['section']}" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="0.8">ORGANIZATION SNAPSHOT</text>
+
+  <!-- 3 KPI Tiles -->
+  <g transform="translate(588, 48)">
+    <rect width="160" height="54" rx="8" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
+    <text x="14" y="20" fill="{t['muted']}" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="600">SUITE APPS</text>
+    <text x="14" y="43" fill="{t['text']}" font-family="ui-monospace, Consolas, monospace" font-size="18" font-weight="700">{m['repo_count']}</text>
   </g>
 
-  <!-- Bar 3: AgentsHub Stars -->
-  <text x="24" y="139" fill="{t['text']}" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="11.5" font-weight="600">3. AgentsHub-Desktop (AI Control Plane)</text>
-  <text x="415" y="139" fill="{t['a3']}" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700" text-anchor="end">{m['agentshub_stars']} Stars</text>
-  <rect x="24" y="147" width="391" height="8" rx="4" fill="{t['track']}"/>
-  <rect x="24" y="147" width="{m['w_ah']}" height="8" rx="4" fill="{t['c3']}"/>
-  <g clip-path="url(#oClip3{sfx})">
-    <rect x="-70" y="147" width="70" height="8" fill="url(#orgShim{sfx})">
-      <animate attributeName="x" from="-70" to="420" dur="4.1s" repeatCount="indefinite"/>
-    </rect>
+  <g transform="translate(760, 48)">
+    <rect width="160" height="54" rx="8" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
+    <text x="14" y="20" fill="{t['muted']}" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="600">ORG STARS</text>
+    <text x="14" y="43" fill="{t['amber']}" font-family="ui-monospace, Consolas, monospace" font-size="18" font-weight="700">{m['total_stars']}</text>
   </g>
 
-  <text x="24" y="182" fill="{t['muted']}" font-family="ui-monospace, Consolas, monospace" font-size="10.5">
-    + CryoFile &amp; CryoTweaks ({m['other_dl']} DLs) &#183; CryoNet Active Dev
-  </text>
-  <text x="24" y="201" fill="{t['muted']}" font-family="ui-monospace, Consolas, monospace" font-size="9.5">
-    AUTO-SYNC &#183; {m['updated_utc']} UTC &#183; GITHUB.COM/ZERRODEVS
-  </text>
-
-  <line x1="448" y1="22" x2="448" y2="196" stroke="{t['divider']}" stroke-width="1"/>
-
-  <text x="472" y="30" fill="{t['title_right']}" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="13.5" font-weight="700">
-    Live Organization Telemetry &amp; Guarantees
-  </text>
-
-  <g transform="translate(472, 44)">
-    <rect width="122" height="48" rx="6" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
-    <text x="12" y="18" fill="{t['muted']}" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">SUITE APPS</text>
-    <text x="12" y="39" fill="{t['a1']}" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="700">{m['repo_count']}</text>
-  </g>
-
-  <g transform="translate(603, 44)">
-    <rect width="122" height="48" rx="6" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
-    <text x="12" y="18" fill="{t['muted']}" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">ORG STARS</text>
-    <text x="12" y="39" fill="{t['amber']}" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="700">{m['total_stars']}</text>
-  </g>
-
-  <g transform="translate(734, 44)">
-    <rect width="122" height="48" rx="6" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
-    <text x="12" y="18" fill="{t['muted']}" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="700">DOWNLOADS</text>
-    <circle cx="108" cy="14" r="3" fill="{t['green']}">
-      <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite"/>
+  <g transform="translate(932, 48)">
+    <rect width="160" height="54" rx="8" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
+    <text x="14" y="20" fill="{t['muted']}" font-family="ui-monospace, Consolas, monospace" font-size="10" font-weight="600">RELEASE DLs</text>
+    <circle cx="144" cy="16" r="3" fill="{t['green']}">
+      <animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/>
     </circle>
-    <text x="12" y="39" fill="{t['green']}" font-family="ui-monospace, Consolas, monospace" font-size="16" font-weight="700">{m['total_downloads']}+</text>
+    <text x="14" y="43" fill="{t['green']}" font-family="ui-monospace, Consolas, monospace" font-size="18" font-weight="700">{m['total_downloads']}+</text>
   </g>
 
-  <g transform="translate(472, 102)">
-    <rect width="186" height="46" rx="6" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
-    <text x="12" y="19" fill="{t['a1']}" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">Zero Telemetry</text>
-    <text x="12" y="36" fill="{t['muted']}" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10">100% local &amp; offline-first</text>
+  <!-- 4 Engineering Standard Tiles -->
+  <g transform="translate(588, 114)">
+    <rect width="246" height="46" rx="8" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
+    <text x="14" y="20" fill="{t['text']}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Zero Telemetry</text>
+    <text x="14" y="37" fill="{t['muted']}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5">100% local &amp; offline-first</text>
   </g>
 
-  <g transform="translate(670, 102)">
-    <rect width="186" height="46" rx="6" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
-    <text x="12" y="19" fill="{t['green']}" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">SHA-256 Verified</text>
-    <text x="12" y="36" fill="{t['muted']}" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10">Signed Inno Setup + Rollback</text>
+  <g transform="translate(846, 114)">
+    <rect width="246" height="46" rx="8" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
+    <text x="14" y="20" fill="{t['text']}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">SHA-256 Verified</text>
+    <text x="14" y="37" fill="{t['muted']}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5">Inno Setup installers + rollback</text>
   </g>
 
-  <g transform="translate(472, 156)">
-    <rect width="186" height="46" rx="6" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
-    <text x="12" y="19" fill="{t['amber']}" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">Full &amp; ~3.4 MB Lite</text>
-    <text x="12" y="36" fill="{t['muted']}" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10">Native .NET 10 WPF speed</text>
+  <g transform="translate(588, 170)">
+    <rect width="246" height="46" rx="8" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
+    <text x="14" y="20" fill="{t['text']}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">Full &amp; ~3.4 MB Lite</text>
+    <text x="14" y="37" fill="{t['muted']}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5">Native .NET 10 WPF speed</text>
   </g>
 
-  <g transform="translate(670, 156)">
-    <rect width="186" height="46" rx="6" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
-    <text x="12" y="19" fill="{t['a3']}" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">EN / AR (RTL)</text>
-    <text x="12" y="36" fill="{t['muted']}" font-family="ui-sans-serif, Segoe UI, sans-serif" font-size="10">Mirrored bilingual parity</text>
+  <g transform="translate(846, 170)">
+    <rect width="246" height="46" rx="8" fill="{t['card_bg']}" stroke="{t['card_border']}"/>
+    <text x="14" y="20" fill="{t['text']}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600">EN / AR (RTL)</text>
+    <text x="14" y="37" fill="{t['muted']}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="10.5">Mirrored bilingual parity</text>
   </g>
 </svg>
 """
