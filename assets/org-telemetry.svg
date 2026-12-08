@@ -15,18 +15,18 @@
 
   <!-- Bar 1: CryoTray -->
   <text x="28" y="66" fill="#F0F4F8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">CryoTray (v0.0.113)</text>
-  <text x="514" y="66" fill="#38BDF8" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" text-anchor="end">333 DLs</text>
+  <text x="514" y="66" fill="#38BDF8" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" text-anchor="end">336 DLs</text>
   <rect x="28" y="75" width="486" height="6" rx="3" fill="#18202B"/>
-  <rect x="28" y="75" width="410" height="6" rx="3" fill="#38BDF8">
-    <animate attributeName="width" from="0" to="410" dur="1.0s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+  <rect x="28" y="75" width="409" height="6" rx="3" fill="#38BDF8">
+    <animate attributeName="width" from="0" to="409" dur="1.0s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
   </rect>
 
   <!-- Bar 2: CryoUtils -->
   <text x="28" y="110" fill="#F0F4F8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600">CryoUtils (3.4 MB Lite)</text>
   <text x="514" y="110" fill="#34D399" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="600" text-anchor="end">35 DLs</text>
   <rect x="28" y="119" width="486" height="6" rx="3" fill="#18202B"/>
-  <rect x="28" y="119" width="43" height="6" rx="3" fill="#34D399">
-    <animate attributeName="width" from="0" to="43" dur="1.15s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
+  <rect x="28" y="119" width="42" height="6" rx="3" fill="#34D399">
+    <animate attributeName="width" from="0" to="42" dur="1.15s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
   </rect>
 
   <!-- Bar 3: AgentsHub-Desktop -->
@@ -37,8 +37,8 @@
     <animate attributeName="width" from="0" to="393" dur="1.3s" calcMode="spline" keySplines="0.16 1 0.3 1" fill="freeze"/>
   </rect>
 
-  <text x="28" y="196" fill="#7D899B" font-family="ui-monospace, Consolas, monospace" font-size="11">CryoNet v0.0.101  ·  CryoFile &amp; CryoTweaks (26 DLs)</text>
-  <text x="28" y="216" fill="#5C6777" font-family="ui-monospace, Consolas, monospace" font-size="10">AUTO-SYNC · 2026-12-07 UTC · GITHUB.COM/ZERRODEVS</text>
+  <text x="28" y="196" fill="#7D899B" font-family="ui-monospace, Consolas, monospace" font-size="11">CryoNet v0.0.101  ·  CryoFile &amp; CryoTweaks (28 DLs)</text>
+  <text x="28" y="216" fill="#5C6777" font-family="ui-monospace, Consolas, monospace" font-size="10">AUTO-SYNC · 2026-12-08 UTC · GITHUB.COM/ZERRODEVS</text>
 
   <!-- Center Hairline Divider with subtle pulse -->
   <line x1="560" y1="24" x2="560" y2="212" stroke="#222A35" stroke-width="1"/>
@@ -70,7 +70,7 @@
     <circle cx="144" cy="16" r="3" fill="#34D399">
       <animate attributeName="opacity" values="1;0.3;1" dur="2.4s" repeatCount="indefinite"/>
     </circle>
-    <text x="14" y="43" fill="#34D399" font-family="ui-monospace, Consolas, monospace" font-size="18" font-weight="700">394+</text>
+    <text x="14" y="43" fill="#34D399" font-family="ui-monospace, Consolas, monospace" font-size="18" font-weight="700">399+</text>
   </g>
 
   <!-- 4 Engineering Standard Tiles -->
